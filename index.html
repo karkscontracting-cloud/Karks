@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A complete guide to the home renovation process — from planning and budgeting to construction and final reveal. Learn every step with expert tips." />
+  <title>Home Renovation Guide | Transform Your Space</title>
+
+  <!-- Preload critical images -->
+  <link rel="preload" as="image" href="images/hero.jpg" />
+  <link rel="preload" as="video" href="kitchen_loop_optimized.mp4" />
+
+  <style>
+    /* ===== CSS RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1a1a2e;
+      background: #fafafa;
+      line-height: 1.7;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      loading: lazy;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.25; }
+    h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 600; }
+    p  { font-size: 1.05rem; color: #444; }
+
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 800;
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; color: #333;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #c8860a; }
+    .nav-cta {
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(200,134,10,0.4); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden; margin-top: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/hero.jpg');
+      background-size: cover; background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,30,0.78) 0%, rgba(10,10,30,0.45) 60%, rgba(10,10,30,0.2) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+      padding: 2rem 1.5rem;
+      margin-left: 6vw;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,134,10,0.9);
+      color: #fff; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 { color: #fff; margin-bottom: 1.2rem; }
+    .hero h1 span { color: #f0b429; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 1.15rem; margin-bottom: 2rem; max-width: 540px; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      color: #fff; padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(200,134,10,0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      color: #fff; padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 1rem;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7); font-size: 0.8rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 2.5rem 0;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem; text-align: center;
+    }
+    .stat-item { color: #fff; }
+    .stat-number { font-size: 2.5rem; font-weight: 800; color: #f0b429; line-height: 1; }
+    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ===== INTRO ===== */
+    .intro { background: #fff; }
+    .intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .intro-text .section-tag {
+      display: inline-block; color: #c8860a; font-weight: 700;
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .intro-text h2 { color: #1a1a2e; margin-bottom: 1.2rem; }
+    .intro-text p { margin-bottom: 1rem; }
+    .intro-image { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .intro-image img { width: 100%; height: 360px; object-fit: cover; }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section { background: #fafafa; }
+    .video-container {
+      position: relative; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+      aspect-ratio: 16 / 9;
+    }
+    .video-container video { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== PROCESS STEPS ===== */
+    .process { background: #f8f6f0; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header .section-tag {
+      display: inline-block; color: #c8860a; font-weight: 700;
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .section-header h2 { color: #1a1a2e; margin-bottom: 1rem; }
+    .section-header p { color: #666; max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .step-card {
+      background: #fff; border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+    .step-card-image { height: 220px; overflow: hidden; position: relative; }
+    .step-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .step-card:hover .step-card-image img { transform: scale(1.05); }
+    .step-number {
+      position: absolute; top: 1rem; left: 1rem;
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      color: #fff; width: 40px; height: 40px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem;
+    }
+    .step-card-body { padding: 1.8rem; }
+    .step-card-body h3 { color: #1a1a2e; margin-bottom: 0.7rem; }
+    .step-card-body p { font-size: 0.95rem; color: #555; margin-bottom: 1rem; }
+    .step-tips { list-style: none; }
+    .step-tips li {
+      font-size: 0.88rem; color: #666; padding: 0.3rem 0;
+      padding-left: 1.4rem; position: relative;
+    }
+    .step-tips li::before {
+      content: '✓'; position: absolute; left: 0;
+      color: #c8860a; font-weight: 700;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-section { background: #fff; }
+    .timeline {
+      position: relative; max-width: 800px; margin: 0 auto;
+    }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 3px; background: linear-gradient(to bottom, #c8860a, #e8a020, #f0b429);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex; gap: 2rem; margin-bottom: 3rem;
+      position: relative;
+    }
+    .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+    .timeline-item:nth-child(odd) .timeline-content { text-align: right; }
+    .timeline-dot {
+      position: absolute; left: 50%; top: 1.2rem;
+      transform: translateX(-50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(200,134,10,0.3);
+      z-index: 1;
+    }
+    .timeline-content {
+      flex: 1; background: #f8f6f0;
+      border-radius: 16px; padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .timeline-week {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #c8860a; margin-bottom: 0.4rem;
+    }
+    .timeline-content h3 { color: #1a1a2e; margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .timeline-content p { font-size: 0.9rem; color: #666; }
+
+    /* ===== BUDGET SECTION ===== */
+    .budget-section { background: #f8f6f0; }
+    .budget-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .budget-image { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .budget-image img { width: 100%; height: 380px; object-fit: cover; }
+    .budget-content .section-tag {
+      display: inline-block; color: #c8860a; font-weight: 700;
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .budget-table {
+      width: 100%; border-collapse: collapse; margin-top: 1.5rem;
+      background: #fff; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .budget-table th, .budget-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid #eee; }
+    .budget-table th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .budget-table .cost { font-weight: 700; color: #c8860a; text-align: right; }
+
+    /* ===== PRO TIPS ===== */
+    .tips-section { background: #fff; }
+    .tips-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .tip-card {
+      background: #1a1a2e; color: #fff;
+      padding: 2.5rem 2rem; border-radius: 24px;
+      transition: transform 0.3s;
+    }
+    .tip-card:hover { transform: translateY(-5px); }
+    .tip-icon {
+      font-size: 2rem; margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    .tip-card h3 { color: #f0b429; margin-bottom: 1rem; }
+    .tip-card p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+
+    /* ===== BEFORE & AFTER REVEAL ===== */
+    .reveal-section { background: #f8f6f0; }
+    .reveal-image {
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+      margin-bottom: 3rem;
+    }
+    .reveal-image img { width: 100%; height: auto; display: block; }
+    .reveal-caption { text-align: center; max-width: 800px; margin: 0 auto; }
+    .reveal-caption h3 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 1rem; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      padding: 6rem 0; text-align: center; color: #fff;
+    }
+    .cta-section h2 { font-size: 2.8rem; margin-bottom: 1.5rem; }
+    .cta-section p { color: rgba(255,255,255,0.9); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2.5rem; }
+    .btn-white {
+      background: #fff; color: #c8860a;
+      padding: 1.1rem 2.8rem; border-radius: 50px;
+      font-weight: 700; font-size: 1.1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a0a1a; color: rgba(255,255,255,0.5);
+      padding: 3rem 0; text-align: center;
+      font-size: 0.9rem;
+    }
+    footer span { color: #f0b429; font-weight: 700; }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .intro-grid, .budget-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .intro-image, .budget-image { order: -1; }
+      .nav-links { display: none; }
+      .timeline::before { left: 20px; }
+      .timeline-dot { left: 20px; }
+      .timeline-item { flex-direction: row !important; text-align: left !important; padding-left: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-logo">RenovateHome</div>
+    <ul class="nav-links">
+      <li><a href="#process">The Process</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#budget">Budget</a></li>
+      <li><a href="#tips">Pro Tips</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Expert Home Transformation</div>
+      <h1>The Ultimate Guide to <span>Home Renovation</span></h1>
+      <p>Transforming your space doesn't have to be overwhelming. Follow our proven roadmap to navigate your renovation with confidence, clarity, and control.</p>
+      <div class="hero-buttons">
+        <a href="#process" class="btn-primary">Explore the Process</a>
+        <a href="#reveal" class="btn-secondary">See the Reveal</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll to Begin</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">07</div>
+          <div class="stat-label">Key Phases</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">16+</div>
+          <div class="stat-label">Weeks Timeline</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">85%</div>
+          <div class="stat-label">Average ROI</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Value Added</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text fade-up">
+          <span class="section-tag">Welcome Home</span>
+          <h2>A New Vision for Your Living Space</h2>
+          <p>Renovation is more than just construction; it's an investment in your lifestyle. Whether you're planning a complete overhaul or a targeted update, understanding the journey is the first step toward a successful outcome.</p>
+          <p>Our comprehensive guide breaks down the complex renovation lifecycle into manageable steps, providing you with the expert knowledge needed to manage budgets, timelines, and contractors effectively.</p>
+        </div>
+        <div class="intro-image fade-up">
+          <img src="images/planning.jpg" alt="Homeowner planning a renovation with blueprints" loading="lazy" width="600" height="360" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO LOOP SECTION -->
+  <section class="video-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Cinematic Reveal</span>
+        <h2>Modern Luxury Kitchen</h2>
+        <p>Experience the quality and craftsmanship of a mid-high-end kitchen renovation in this 360-degree orbital tour.</p>
+      </div>
+      <div class="video-container fade-up">
+        <video autoplay loop muted playsinline preload="auto">
+          <source src="kitchen_loop_optimized.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS STEPS -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">The Roadmap</span>
+        <h2>The 7 Phases of Renovation</h2>
+        <p>Every successful project follows a structured path. Understanding these phases helps you anticipate needs and avoid costly delays.</p>
+      </div>
+      
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/planning.jpg" alt="Planning and vision phase" loading="lazy" width="600" height="220" />
+            <div class="step-number">01</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Planning &amp; Vision</h3>
+            <p>Define your goals, create a wish list, and establish the scope of your renovation. This foundational phase shapes every decision that follows.</p>
+            <ul class="step-tips">
+              <li>Write a prioritized list of needs vs. wants</li>
+              <li>Research design styles and inspiration</li>
+              <li>Consult with an architect or designer</li>
+              <li>Create detailed floor plans and layouts</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/budgeting.jpg" alt="Budgeting and financing phase" loading="lazy" width="600" height="220" />
+            <div class="step-number">02</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Budgeting &amp; Financing</h3>
+            <p>Set a realistic budget with a contingency fund. Explore financing options and get multiple contractor quotes before committing.</p>
+            <ul class="step-tips">
+              <li>Add 15–20% contingency buffer</li>
+              <li>Get at least 3 contractor bids</li>
+              <li>Explore home equity loans or lines of credit</li>
+              <li>Track every expense in a spreadsheet</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/planning.jpg" alt="Permits and contractor selection" loading="lazy" width="600" height="220" />
+            <div class="step-number">03</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Permits &amp; Contractor Selection</h3>
+            <p>Secure the necessary building permits and hire licensed, insured contractors. Skipping permits can lead to costly legal and safety issues.</p>
+            <ul class="step-tips">
+              <li>Check local building codes and zoning laws</li>
+              <li>Verify contractor licenses and insurance</li>
+              <li>Review references and past projects</li>
+              <li>Sign a detailed written contract</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/demolition.jpg" alt="Demolition phase of home renovation" loading="lazy" width="600" height="220" />
+            <div class="step-number">04</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Demolition &amp; Site Prep</h3>
+            <p>Clear out the old to make way for the new. Careful demolition protects structural integrity and uncovers hidden issues early.</p>
+            <ul class="step-tips">
+              <li>Disconnect utilities before demolition</li>
+              <li>Test for asbestos and lead paint</li>
+              <li>Protect adjacent rooms from dust</li>
+              <li>Arrange debris removal and recycling</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/construction.jpg" alt="Construction and installation phase" loading="lazy" width="600" height="220" />
+            <div class="step-number">05</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Structural &amp; Mechanical Work</h3>
+            <p>The backbone of your renovation — framing, plumbing, electrical, and HVAC work must be completed before walls are closed up.</p>
+            <ul class="step-tips">
+              <li>Rough-in plumbing and electrical first</li>
+              <li>Schedule inspections at each milestone</li>
+              <li>Document all work behind walls</li>
+              <li>Ensure proper insulation installation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/construction.jpg" alt="Finishing work and installations" loading="lazy" width="600" height="220" />
+            <div class="step-number">06</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Finishing &amp; Installations</h3>
+            <p>Drywall, flooring, cabinetry, fixtures, and paint bring your vision to life. This phase transforms raw construction into a livable space.</p>
+            <ul class="step-tips">
+              <li>Install flooring before cabinetry</li>
+              <li>Prime walls before final paint coats</li>
+              <li>Coordinate delivery of fixtures in advance</li>
+              <li>Allow proper drying and curing times</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step-card fade-up">
+          <div class="step-card-image">
+            <img src="images/finishing.jpg" alt="Final touches and interior design" loading="lazy" width="600" height="220" />
+            <div class="step-number">07</div>
+          </div>
+          <div class="step-card-body">
+            <h3>Final Touches &amp; Reveal</h3>
+            <p>The most exciting phase — add lighting, decor, and furnishings. Conduct a thorough walkthrough and create a punch list for any remaining items.</p>
+            <ul class="step-tips">
+              <li>Complete a detailed punch list inspection</li>
+              <li>Test all systems and appliances</li>
+              <li>Deep clean the entire space</li>
+              <li>Photograph the completed renovation</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Project Timeline</span>
+        <h2>What to Expect Week by Week</h2>
+        <p>A typical full home renovation spans 3 to 12 months. Here is a general timeline to help you plan accordingly.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Weeks 1–2</div>
+            <h3>Site Preparation &amp; Demolition</h3>
+            <p>Utilities are disconnected, protective barriers are installed, and demolition of old structures begins. Debris is removed and the site is prepared for new construction.</p>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div style="flex:1"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Weeks 3–5</div>
+            <h3>Rough Framing &amp; Structural Work</h3>
+            <p>New walls are framed, structural modifications are made, and the skeleton of the new layout takes shape. Inspections are completed at key milestones.</p>
+          </div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Weeks 6–8</div>
+            <h3>Mechanical Systems Installation</h3>
+            <p>Plumbing, electrical wiring, HVAC ductwork, and insulation are installed. All rough-in work is inspected and approved before walls are closed.</p>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div style="flex:1"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Weeks 9–12</div>
+            <h3>Drywall, Flooring &amp; Painting</h3>
+            <p>Drywall is hung, taped, and finished. Flooring is installed throughout, and walls receive their final coats of paint in your chosen palette.</p>
+          </div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Weeks 13–16</div>
+            <h3>Cabinetry, Fixtures &amp; Trim</h3>
+            <p>Kitchen and bathroom cabinets are installed, countertops are set, fixtures are connected, and finish trim and moldings are applied throughout.</p>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div style="flex:1"></div>
+          <div class="timeline-content">
+            <div class="timeline-week">Final Weeks</div>
+            <h3>Final Inspections &amp; Reveal</h3>
+            <p>All systems are tested, final inspections are passed, the space is deep-cleaned, and furnishings are moved in. Your transformed home is ready to enjoy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section class="budget-section" id="budget">
+    <div class="container">
+      <div class="budget-grid">
+        <div class="budget-image fade-up">
+          <img src="images/budgeting.jpg" alt="Home renovation budget planning" loading="lazy" width="600" height="380" />
+        </div>
+        <div class="budget-content fade-up">
+          <span class="section-tag">Financial Planning</span>
+          <h2>Understanding Renovation Costs</h2>
+          <p>Budgeting accurately is one of the most critical aspects of any renovation. Costs vary widely depending on location, materials, and scope, but the table below provides a general framework for a mid-range full home renovation.</p>
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Estimated Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Kitchen Remodel</td><td class="cost">$15,000 – $50,000</td></tr>
+              <tr><td>Bathroom Renovation</td><td class="cost">$8,000 – $25,000</td></tr>
+              <tr><td>Flooring (whole home)</td><td class="cost">$5,000 – $15,000</td></tr>
+              <tr><td>Electrical &amp; Plumbing</td><td class="cost">$4,000 – $12,000</td></tr>
+              <tr><td>Painting (interior)</td><td class="cost">$2,000 – $6,000</td></tr>
+              <tr><td>Permits &amp; Inspections</td><td class="cost">$1,000 – $3,500</td></tr>
+              <tr><td>Contingency (15–20%)</td><td class="cost">Variable</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO TIPS -->
+  <section class="tips-section" id="tips">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">Expert Advice</span>
+        <h2>Pro Tips for a Successful Renovation</h2>
+        <p>Avoid the most common renovation pitfalls with these expert-recommended strategies.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card fade-up">
+          <div class="tip-icon">📋</div>
+          <h3>Plan Before You Spend</h3>
+          <p>Finalize every design decision before breaking ground. Changes made mid-construction are the single biggest cause of budget overruns.</p>
+        </div>
+        <div class="tip-card fade-up">
+          <div class="tip-icon">💰</div>
+          <h3>Always Have a Contingency</h3>
+          <p>Set aside 15–20% of your total budget for unexpected costs. Hidden water damage, outdated wiring, and structural surprises are common.</p>
+        </div>
+        <div class="tip-card fade-up">
+          <div class="tip-icon">🔍</div>
+          <h3>Vet Your Contractors</h3>
+          <p>Check licenses, insurance, references, and online reviews. Interview at least three contractors and never pay more than 10% upfront.</p>
+        </div>
+        <div class="tip-card fade-up">
+          <div class="tip-icon">📅</div>
+          <h3>Build in Buffer Time</h3>
+          <p>Add 20–30% extra time to your estimated timeline. Material delays, permit processing, and weather can all push completion dates back.</p>
+        </div>
+        <div class="tip-card fade-up">
+          <div class="tip-icon">🏠</div>
+          <h3>Focus on ROI</h3>
+          <p>Kitchen and bathroom renovations typically yield the highest return on investment. Prioritize projects that add lasting value to your property.</p>
+        </div>
+        <div class="tip-card fade-up">
+          <div class="tip-icon">📸</div>
+          <h3>Document Everything</h3>
+          <p>Photograph all work behind walls before closing them up. Keep records of all contracts, permits, receipts, and warranties for future reference.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER REVEAL -->
+  <section class="reveal-section" id="reveal">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">The Transformation</span>
+        <h2>Before &amp; After: The Power of Renovation</h2>
+        <p>A well-executed renovation can completely transform the character, comfort, and value of your home.</p>
+      </div>
+      <div class="reveal-image fade-up">
+        <img src="images/final_reveal.jpg" alt="Dramatic before and after home renovation transformation" loading="lazy" width="1200" height="500" />
+      </div>
+      <div class="reveal-caption fade-up">
+        <h3>The Same Room. An Entirely Different Life.</h3>
+        <p>With careful planning, skilled craftsmanship, and the right team, any space can be transformed into something extraordinary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <h2 class="fade-up">Ready to Start Your Renovation?</h2>
+      <p class="fade-up">Take the first step toward your dream home. Use this guide as your roadmap, and remember — every great renovation begins with a single, well-made plan.</p>
+      <a href="#process" class="btn-white fade-up">Start Planning Today</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 <span>RenovateHome</span>. Your complete guide to home transformation. Built with care for homeowners everywhere.</p>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Hero background parallax + load animation
+    const heroBg = document.getElementById('heroBg');
+    heroBg.style.backgroundImage = "url('images/hero.jpg')";
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY * 0.3;
+      heroBg.style.transform = `scale(1) translateY(${offset}px)`;
+    }, { passive: true });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 70;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
